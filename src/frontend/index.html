@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Observability Dashboard</title>
+  <link rel="stylesheet" href="style/main.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Server Observability Dashboard</h1>
+    </header>
+
+    <section class="stats-section">
+      <h2>System Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>CPU</h3>
+          <div id="cpuInfo">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <h3>Memory</h3>
+          <div id="memoryInfo">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <h3>Uptime</h3>
+          <div id="uptimeInfo">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="processes-section">
+      <h2>Running Processes</h2>
+      <div class="table-container">
+        <table id="processTable">
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>CPU %</th>
+              <th>Memory %</th>
+              <th>Command</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="processTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kill-section">
+      <h2>Kill Process</h2>
+      <div class="kill-form">
+        <input type="number" id="killPidInput" placeholder="Enter PID">
+        <button id="killProcessBtn">Kill Process</button>
+        <div id="killResult"></div>
+      </div>
+    </section>
+
+    <section class="zabbix-section">
+      <h2>Zabbix Query Simulation</h2>
+      <div class="zabbix-controls">
+        <button class="zabbix-btn" data-query="cpu">Query CPU</button>
+        <button class="zabbix-btn" data-query="memory">Query Memory</button>
+        <button class="zabbix-btn" data-query="uptime">Query Uptime</button>
+        <button class="zabbix-btn" data-query="processes">Query Processes</button>
+        <button class="zabbix-btn" data-query="all">Query All</button>
+      </div>
+      <div id="zabbixResponse" class="zabbix-response"></div>
+    </section>
+  </div>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
+

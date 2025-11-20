@@ -1,0 +1,18 @@
+{
+  "name": "server-observability-websocket",
+  "version": "1.0.0",
+  "description": "Server observability tool with Socket.IO WebSockets",
+  "main": "src/backend/server.js",
+  "scripts": {
+    "start": "node src/backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
